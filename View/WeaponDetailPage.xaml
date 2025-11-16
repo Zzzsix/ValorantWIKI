@@ -1,0 +1,88 @@
+﻿<Page x:Class="ValorantWIKI.View.WeaponDetailPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ValorantWIKI.View"
+      xmlns:vm="clr-namespace:ValorantWIKI.ViewModel.Design"
+      mc:Ignorable="d" 
+      Width="1920" Height="1020"
+      Title="WeaponDetailPage"
+      d:DataContext="{d:DesignInstance Type=vm:WeaponDetailDesignViewModel, IsDesignTimeCreatable=True}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <!-- 详情区 -->
+            <ColumnDefinition Width="600"/>
+            <!-- 皮肤展示区 -->
+            <ColumnDefinition Width="1320"/>
+        </Grid.ColumnDefinitions>
+        
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <!-- 图片行 -->
+                <RowDefinition Height="Auto"/>
+                <!-- 名称/价格 -->
+                <RowDefinition Height="Auto"/>
+                <!-- 参数/伤害，可伸展 -->
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!--详情区-->
+            <Grid Grid.Column="0" Grid.Row="0">
+                <!--基本信息-->
+                <Image Source="{Binding SelectedWeapon.DisplayIcon}" Stretch="Uniform" Height="124" Width="476" HorizontalAlignment="Left"/>
+                <Image Source="{Binding SelectedWeapon.KillStreamIcon}" Stretch="Uniform" Height="124" Width="124" HorizontalAlignment="Right"/>
+            </Grid>
+
+            <!-- 名称和价格 -->
+            <StackPanel Grid.Column="0" Grid.Row="1" VerticalAlignment="Top">
+                <TextBlock Text="{Binding SelectedWeapon.Name}" TextAlignment="Center"/>
+                <TextBlock Text="{Binding SelectedWeapon.Cost, StringFormat=售价：{0}}" TextAlignment="Center"/>
+            </StackPanel>
+
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <!-- 参数和伤害 -->
+                <StackPanel Grid.Column="0" Grid.Row="0">
+                    <TextBlock Height="30" Width="300">
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="{}{0}M - {1}M">
+                                <Binding Path="SelectedWeapon.RangeStartMeters"/>
+                                <Binding Path="SelectedWeapon.RangeEndMeters"/>
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBlock Text="{Binding SelectedWeapon.HeadDamage, StringFormat=头部伤害：{0}}"/>
+                    <TextBlock Text="{Binding SelectedWeapon.BodyDamage, StringFormat=躯干伤害：{0}}"/>
+                    <TextBlock Text="{Binding SelectedWeapon.LegDamage, StringFormat=腿部伤害：{0}}"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+
+        <!--皮肤展示区-->
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Grid.Column="1">
+            <ItemsControl ItemsSource="{Binding Weapon}" Padding="2" d:ItemsSource="{d:SampleData ItemCount=120}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="2"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button Width="512" Height="124" Margin="30" Background="#803f4d5d" BorderThickness="0">
+                            <StackPanel>
+                                <Image Height="220" Stretch="Uniform"/>
+                                <TextBlock Margin="5"/>
+                            </StackPanel>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</Page>
